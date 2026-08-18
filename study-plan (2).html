@@ -1,0 +1,883 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root{
+  --bg:#0B1220;
+  --panel:#121B2E;
+  --panel-2:#0F1728;
+  --border:#233252;
+  --text:#E9E7DD;
+  --dim:#8C99B4;
+  --dimmer:#5C6A88;
+  --brass:#C9A15C;
+  --teal:#5FB8B0;
+  --blue:#7FA0D6;
+  --radius:10px;
+}
+*{box-sizing:border-box;}
+.app{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  line-height:1.5;
+  padding:0;
+  min-height:100%;
+}
+.app *{outline-color:var(--brass);}
+h1,h2,h3{font-family:'Spectral',serif;font-weight:600;margin:0;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+
+/* ---------- HERO ---------- */
+.hero{
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:32px;
+  padding:44px 40px 34px;
+  border-bottom:1px solid var(--border);
+  align-items:center;
+}
+@media (max-width:760px){ .hero{grid-template-columns:1fr;padding:28px 20px;} }
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--brass);
+  margin:0 0 10px;
+}
+.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.08;margin-bottom:14px;}
+.hero h1 em{color:var(--brass);font-style:italic;}
+.lede{color:var(--dim);font-size:15px;max-width:46ch;margin:0 0 20px;}
+.term-row{
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+  font-size:13px;color:var(--dim);
+}
+.term-row input[type=date]{
+  background:var(--panel-2);border:1px solid var(--border);color:var(--text);
+  font-family:'IBM Plex Mono',monospace;font-size:13px;padding:6px 8px;border-radius:6px;
+}
+#weeksLeft{color:var(--brass);font-family:'IBM Plex Mono',monospace;font-weight:500;}
+
+.hero-viz{width:100%;height:auto;display:block;}
+.viz-caption{font-size:11px;color:var(--dimmer);font-family:'IBM Plex Mono',monospace;text-align:center;margin-top:6px;letter-spacing:.03em;}
+
+/* ---------- STATS ---------- */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--border);
+  border-bottom:1px solid var(--border);
+}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr);}}
+.stat{background:var(--panel);padding:18px 22px;}
+.stat .num{font-family:'IBM Plex Mono',monospace;font-size:26px;color:var(--brass);}
+.stat .lbl{font-size:12px;color:var(--dim);margin-top:2px;}
+
+/* ---------- DAILY RHYTHM ---------- */
+.rhythm{padding:26px 40px;border-bottom:1px solid var(--border);}
+@media (max-width:760px){.rhythm{padding:22px 20px;}}
+
+/* ---------- TODAY ---------- */
+.today{
+  margin:26px 40px 6px;padding:20px 24px;
+  background:var(--panel);border:1px solid var(--brass);border-radius:var(--radius);
+}
+@media (max-width:760px){.today{margin:20px 20px 4px;padding:16px 18px;}}
+.today-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.today-head h3{font-size:17px;color:var(--brass);}
+.today-sub{font-size:12.5px;color:var(--dim);margin:2px 0 0;font-family:'IBM Plex Mono',monospace;}
+.today-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media (max-width:760px){.today-grid{grid-template-columns:1fr;}}
+.today-track{border-left:3px solid var(--track-color);padding-left:12px;}
+.today-track h4{
+  font-size:11.5px;color:var(--track-color);font-family:'IBM Plex Mono',monospace;
+  letter-spacing:.04em;margin:0 0 8px;text-transform:uppercase;
+}
+.today-task{display:flex;align-items:flex-start;gap:8px;font-size:13px;padding:4px 0;}
+.today-task input[type=checkbox]{margin-top:3px;width:14px;height:14px;accent-color:var(--track-color);cursor:pointer;flex-shrink:0;}
+.today-task label{cursor:pointer;color:var(--text);}
+.today-empty{color:var(--dimmer);font-size:12.5px;font-style:italic;}
+.rhythm h3{font-size:15px;margin-bottom:12px;color:var(--text);}
+.rhythm-bar{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--border);}
+.rhythm-seg{display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#0B1220;font-weight:500;}
+.rhythm-legend{display:flex;gap:18px;margin-top:10px;flex-wrap:wrap;font-size:12px;color:var(--dim);}
+.rhythm-legend span{display:inline-flex;align-items:center;gap:6px;}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+
+/* ---------- TRACKS ---------- */
+.tracks{padding:34px 40px;display:flex;flex-direction:column;gap:26px;}
+@media (max-width:760px){.tracks{padding:24px 20px;}}
+.track{
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+  border-left:3px solid var(--track-color);overflow:hidden;
+}
+.track-head{padding:20px 22px 16px;display:flex;flex-direction:column;gap:8px;}
+.track-head h2{font-size:19px;color:var(--track-color);}
+.track-head p{color:var(--dim);font-size:13.5px;margin:0;max-width:64ch;}
+.track-bar{height:5px;background:var(--panel-2);border-radius:4px;overflow:hidden;margin-top:8px;}
+.track-bar-fill{height:100%;background:var(--track-color);transition:width .35s ease;}
+.track-progress-txt{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);margin-top:4px;}
+
+.weeks{border-top:1px solid var(--border);}
+details.week{border-top:1px solid var(--border);}
+details.week:first-child{border-top:none;}
+details.week summary{
+  padding:13px 22px;cursor:pointer;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  font-size:14px;
+}
+details.week summary::-webkit-details-marker{display:none;}
+details.week summary .wk-title{display:flex;gap:10px;align-items:baseline;}
+details.week summary .wk-num{color:var(--track-color);font-family:'IBM Plex Mono',monospace;font-size:12px;}
+details.week summary .wk-count{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dimmer);white-space:nowrap;}
+details.week summary .chev{transition:transform .2s;color:var(--dimmer);font-size:12px;}
+details.week[open] summary .chev{transform:rotate(90deg);}
+details.week summary:hover{background:var(--panel-2);}
+
+.task-list{padding:0 22px 4px 22px;}
+.task{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:7px 0;font-size:13.5px;}
+.task-main{display:flex;align-items:flex-start;gap:10px;flex:1;min-width:0;}
+.task input[type=checkbox]{
+  margin-top:3px;width:15px;height:15px;accent-color:var(--track-color);flex-shrink:0;cursor:pointer;
+}
+.task label{cursor:pointer;color:var(--text);word-break:break-word;}
+.task.done label{color:var(--dimmer);text-decoration:line-through;}
+.task-actions{display:flex;gap:4px;flex-shrink:0;opacity:.4;}
+.task-actions button{
+  background:none;border:none;color:var(--dimmer);cursor:pointer;font-size:12px;
+  padding:3px 5px;border-radius:5px;line-height:1;
+}
+.task-actions button:hover{color:var(--brass);background:var(--panel-2);}
+.task:hover .task-actions{opacity:1;}
+.task-edit-input{
+  flex:1;background:var(--panel-2);border:1px solid var(--brass);color:var(--text);
+  font-family:'Inter',sans-serif;font-size:13.5px;border-radius:6px;padding:4px 8px;
+}
+.add-task-row{padding:6px 0 14px;}
+.add-task-btn{
+  background:none;border:1px dashed var(--border);color:var(--dimmer);
+  font-family:'IBM Plex Mono',monospace;font-size:11.5px;padding:5px 10px;border-radius:6px;cursor:pointer;
+}
+.add-task-btn:hover{color:var(--brass);border-color:var(--brass);}
+.add-task-input-row{display:flex;gap:8px;}
+.add-task-input-row input{
+  flex:1;background:var(--panel-2);border:1px solid var(--border);color:var(--text);
+  font-family:'Inter',sans-serif;font-size:13px;border-radius:6px;padding:6px 10px;
+}
+.add-task-input-row button{
+  background:var(--brass);border:none;color:#0B1220;font-family:'IBM Plex Mono',monospace;
+  font-size:11px;padding:0 14px;border-radius:6px;cursor:pointer;font-weight:600;
+}
+.notes-wrap{padding:4px 22px 18px;}
+.notes-wrap textarea{
+  width:100%;min-height:56px;background:var(--panel-2);border:1px solid var(--border);
+  color:var(--text);font-family:'Inter',sans-serif;font-size:12.5px;border-radius:6px;padding:8px 10px;
+  resize:vertical;
+}
+.notes-wrap textarea::placeholder{color:var(--dimmer);}
+.notes-wrap .notes-lbl{font-size:11px;color:var(--dimmer);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;font-family:'IBM Plex Mono',monospace;}
+
+/* ---------- RESOURCES ---------- */
+.resources{padding:8px 40px 40px;}
+@media (max-width:760px){.resources{padding:8px 20px 30px;}}
+.resources h3{font-size:15px;margin-bottom:14px;}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media (max-width:760px){.res-grid{grid-template-columns:1fr;}}
+.res-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;border-top:3px solid var(--card-color);}
+.res-card h4{font-size:13px;color:var(--card-color);margin:0 0 8px;font-family:'IBM Plex Mono',monospace;letter-spacing:.02em;}
+.res-card ul{margin:0;padding-left:18px;font-size:12.5px;color:var(--dim);}
+.res-card li{margin-bottom:5px;}
+
+footer.foot{
+  padding:18px 40px 34px;color:var(--dimmer);font-size:11.5px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--border);
+  font-family:'IBM Plex Mono',monospace;
+}
+footer.foot button{
+  background:none;border:1px solid var(--border);color:var(--dimmer);border-radius:6px;
+  padding:5px 10px;font-family:'IBM Plex Mono',monospace;font-size:11px;cursor:pointer;
+}
+footer.foot button:hover{color:var(--brass);border-color:var(--brass);}
+</style>
+
+<div class="app">
+
+  <div class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Pre-term programme</p>
+      <h1>The Least-Action <em>Plan</em></h1>
+      <p class="lede">Nature gets from A to B by the path of stationary action &mdash; not the shortest, not the fastest, the one that makes the action stand still. This plan is built the same way: Imperial Year 1 review, Year 2 pre-reading, and Lagrangian/Hamiltonian mechanics &mdash; Imperial's own Year 3/4 material, taken on two years early &mdash; converging on QFT.</p>
+      <div class="term-row">
+        <span>Plan started</span>
+        <input type="date" id="startDate">
+        <span style="color:var(--dimmer)">&middot;</span>
+        <span>Term starts</span>
+        <input type="date" id="termDate">
+        <span id="weeksLeft" class="mono">calculating&hellip;</span>
+      </div>
+    </div>
+    <div>
+      <svg class="hero-viz" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+        <line x1="40" y1="190" x2="360" y2="190" stroke="#233252" stroke-width="1"/>
+        <circle cx="50" cy="60" r="4" fill="#E9E7DD"/>
+        <circle cx="350" cy="150" r="4" fill="#E9E7DD"/>
+        <path d="M50,60 C120,20 160,150 350,150" fill="none" stroke="#233252" stroke-width="1.3" stroke-dasharray="3 5"/>
+        <path d="M50,60 C90,170 260,190 350,150" fill="none" stroke="#233252" stroke-width="1.3" stroke-dasharray="3 5"/>
+        <path d="M50,60 C180,40 220,130 350,150" fill="none" stroke="#233252" stroke-width="1.3" stroke-dasharray="3 5"/>
+        <path id="truePath" d="M50,60 C140,90 240,110 350,150" fill="none" stroke="#C9A15C" stroke-width="2"/>
+        <circle r="4.5" fill="#C9A15C">
+          <animateMotion dur="3.2s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#truePath"/>
+          </animateMotion>
+        </circle>
+        <text x="50" y="48" fill="#8C99B4" font-family="IBM Plex Mono" font-size="10">t&#8321;</text>
+        <text x="352" y="140" fill="#8C99B4" font-family="IBM Plex Mono" font-size="10">t&#8322;</text>
+      </svg>
+      <p class="viz-caption">&delta;S = 0 &mdash; the stationary path, among all the ones nearby</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num mono" id="statTotal">&mdash;</div><div class="lbl">total tasks</div></div>
+    <div class="stat"><div class="num mono" id="statDone">&mdash;</div><div class="lbl">completed</div></div>
+    <div class="stat"><div class="num mono" id="statPct">&mdash;</div><div class="lbl">overall progress</div></div>
+    <div class="stat"><div class="num mono" id="statWeeks">&mdash;</div><div class="lbl">weeks to term</div></div>
+  </div>
+
+  <section class="today" id="todaySection">
+    <div class="today-head">
+      <div>
+        <h3 id="todayDateLabel">Today</h3>
+        <p class="today-sub" id="todayWeekLabel">Loading your plan&hellip;</p>
+      </div>
+    </div>
+    <div class="today-grid" id="todayGrid"></div>
+  </section>
+
+  <div class="tracks" id="tracksContainer"></div>
+
+  <div class="resources">
+    <h3>Reference points, not requirements</h3>
+    <p style="color:var(--dim);font-size:13px;max-width:70ch;margin:0 0 18px;">These are optional touchpoints, not a syllabus. Your own lecture notes and problem sheets are the real backbone &mdash; use the books below only where they help. Lawrie especially is graduate-level and assumes things you haven't covered yet; treat it as a preview of the view from further up the hill, not a text to master right now.</p>
+    <div class="res-grid">
+      <div class="res-card" style="--card-color:#7FA0D6">
+        <h4>YEAR 1 (FHEQ 4)</h4>
+        <ul>
+          <li>Your own lecture notes first &mdash; re-derive results before re-reading them</li>
+          <li>Maps onto PHYS40002/3/4/7: Mechanics & Relativity, Oscillations & Waves, Vectors/Fields/E&M, Maths Analysis</li>
+          <li>Kleppner & Kolenkow or Morin for extra mechanics problem depth</li>
+          <li>Past papers under real time pressure, then mark honestly</li>
+        </ul>
+      </div>
+      <div class="res-card" style="--card-color:#5FB8B0">
+        <h4>YEAR 2 (FHEQ 5)</h4>
+        <ul>
+          <li>Maps onto PHYS50002/3/4, plus your electives PHYS50007 (Maths Methods) & PHYS50006 (Sun, Stars & Planets)</li>
+          <li>Griffiths, <em>Introduction to Electrodynamics</em>, for Maxwell's equations</li>
+          <li>Carroll & Ostlie, <em>An Introduction to Modern Astrophysics</em>, for stellar structure</li>
+          <li>David Tong's Cambridge notes (free online) for Statistical Physics</li>
+          <li>Aim for structure and vocabulary now, full mastery in term</li>
+        </ul>
+      </div>
+      <div class="res-card" style="--card-color:#C9A15C">
+        <h4>YEARS 3&ndash;4, EARLY &mdash; LAGRANGIAN/HAMILTONIAN & QFT</h4>
+        <ul>
+          <li>This is PHYS60005 (Advanced Classical Physics, Yr 3) and PHYS70008 (QFT, Yr 4) content</li>
+          <li>Wells, <em>Lagrangian Dynamics</em> (Schaum's) &mdash; useful for problem-set practice, weeks 1&ndash;5</li>
+          <li>Lawrie, <em>A Unified Grand Tour of Theoretical Physics</em>, ch. 3 &mdash; optional, and pitched above this level; dip in for the narrative, don't force it</li>
+          <li>Lawrie ch. 6 (Second Quantization & QFT) in week 6 is a taster at most &mdash; it assumes QM you haven't done yet</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>Saved automatically in this browser as you check things off.</span>
+    <button id="resetBtn">Reset all progress</button>
+  </footer>
+</div>
+
+<script>
+(function(){
+
+const TRACKS = [
+  {
+    id:'t1', name:'First-Year Reset', color:'#7FA0D6',
+    desc:'Imperial Year 1 (FHEQ 4): Mechanics & Relativity (PHYS40002), Oscillations & Waves (PHYS40003), Vectors, Fields, Electricity & Magnetism (PHYS40004), Mathematical Analysis (PHYS40007). Go back over it by re-deriving from memory, then hammering problem sets. Heaviest in weeks 1\u20133, then tapers to spaced recall and past-paper practice.',
+    weeks:[
+      {n:1,title:'Newtonian mechanics & oscillations',tasks:[
+        'Re-derive equations of motion for constrained & multi-body systems from your notes',
+        'Problem set: dynamics with friction, tension, pulleys',
+        'SHM, damped and driven oscillators \u2014 rework the standard derivations',
+        'Problem set: normal modes of two coupled oscillators'
+      ]},
+      {n:2,title:'Special relativity, maths methods I & EM I',tasks:[
+        'Kinematics, Lorentz transformations, four-vectors \u2014 from first principles',
+        'Refresh: vector calculus (grad, div, curl), ODEs, eigenvalues/eigenvectors',
+        'Coulomb\u2019s law, Gauss\u2019s law, simple circuits \u2014 re-derive, don\u2019t just re-read',
+        'Problem set: field & potential calculations for standard geometries'
+      ]},
+      {n:3,title:'Thermal physics, intro QM & checkpoint',tasks:[
+        'Kinetic theory, first law of thermodynamics, entropy basics',
+        'Wave-particle duality, Schr\u00f6dinger equation, infinite well, harmonic oscillator',
+        'Sit a full past exam paper under exam time conditions',
+        'Mark it honestly and list your three weakest topics'
+      ]},
+      {n:4,title:'Spaced recall',tasks:[
+        'Mixed problem set pulling from weeks 1\u20133',
+        'Redo the weakest topic from your past paper, unaided'
+      ]},
+      {n:5,title:'Spaced recall',tasks:[
+        'Mixed problem set: mechanics + electromagnetism + thermal together',
+        'Second past paper, timed'
+      ]},
+      {n:6,title:'Consolidation',tasks:[
+        'One-page summary sheet per subject \u2014 write it from memory, then check',
+        'Final mixed problem set across the whole year'
+      ]}
+    ]
+  },
+  {
+    id:'t2', name:'Second-Year Pre-Read', color:'#5FB8B0',
+    desc:'Imperial Year 2 (FHEQ 5) core \u2014 Thermal Physics & Structure of Matter (PHYS50002), Differential Equations & Electromagnetism (PHYS50003), Quantum Physics (PHYS50004) \u2014 plus your two chosen electives, Mathematical Methods (PHYS50007) and Sun, Stars & Planets (PHYS50006). Starts once the Year 1 refresh has some momentum, in week 1.',
+    weeks:[
+      {n:1,title:'Mathematical Methods I',tasks:[
+        'Complex analysis basics: complex functions, contour integration groundwork',
+        'ODE techniques review \u2014 series solutions, special functions you\u2019ll meet again in QM'
+      ]},
+      {n:2,title:'Mathematical Methods II',tasks:[
+        'Fourier series & transforms \u2014 work through derivations, not just statements',
+        'PDE basics: separation of variables on a simple wave/heat equation'
+      ]},
+      {n:3,title:'Electromagnetism II',tasks:[
+        'Maxwell\u2019s equations in differential form \u2014 know where each comes from',
+        'Derive the electromagnetic wave equation from Maxwell\u2019s equations'
+      ]},
+      {n:4,title:'Quantum Physics II',tasks:[
+        'Angular momentum operators & commutation relations',
+        'Spin-1/2 systems and the hydrogen atom \u2014 structure, not full derivation yet'
+      ]},
+      {n:5,title:'Statistical Mechanics & Thermal foundations',tasks:[
+        'Partition functions and how thermodynamic quantities fall out of them',
+        'Boltzmann, Fermi-Dirac, Bose-Einstein distributions \u2014 you\u2019ll need these for stellar interiors too'
+      ]},
+      {n:6,title:'Sun, Stars & Planets & consolidation',tasks:[
+        'Stellar structure equations: hydrostatic equilibrium, energy transport, the HR diagram',
+        'Nuclear fusion in stars & basics of planetary formation',
+        'Write a short list of open questions to bring into term'
+      ]}
+    ]
+  },
+  {
+    id:'t3', name:'Lagrangian & Hamiltonian \u2192 QFT', color:'#C9A15C',
+    desc:'The explicit goal, and worth naming honestly: this is Imperial\u2019s Year 3 Advanced Classical Physics (PHYS60005) and Year 4 Quantum Field Theory (PHYS70008) content, two years ahead of schedule. Runs every week \u2014 protect this track even on a short day, it\u2019s the direct route to being ready for QFT early.',
+    weeks:[
+      {n:1,title:'Calculus of variations & least action',tasks:[
+        'Functionals and the Euler\u2013Lagrange equation \u2014 derive it yourself, don\u2019t just quote it',
+        'Classic problem: the brachistochrone',
+        'Optional: skim Lawrie ch. 3\u2019s opening sections on deriving Lagrangian mechanics from the action principle, if it helps the picture click',
+        'Wells, Lagrangian Dynamics: work the early chapters on generalized coordinates & simple Lagrangian problems'
+      ]},
+      {n:2,title:'Constraints, generalized coordinates & Noether',tasks:[
+        'Holonomic constraints, Lagrange multipliers, D\u2019Alembert\u2019s principle',
+        'Symmetries and Noether\u2019s theorem \u2014 connect time/space translation symmetry to energy/momentum conservation',
+        'Wells: problem set on constrained systems and Lagrange multipliers'
+      ]},
+      {n:3,title:'Hamiltonian mechanics & Poisson brackets',tasks:[
+        'Legendre transform: from Lagrangian to Hamiltonian',
+        'Optional: Lawrie ch. 3\u2019s Hamiltonian formalism sections, for extra narrative context',
+        'Poisson bracket algebra and its link to conserved quantities',
+        'Wells: Hamiltonian mechanics problem set'
+      ]},
+      {n:4,title:'Canonical transformations & Hamilton\u2013Jacobi',tasks:[
+        'Canonical transformations and generating functions',
+        'Derive the Hamilton\u2013Jacobi equation; separation of variables, action-angle variables',
+        'Wells: work the canonical transformations & Hamilton\u2013Jacobi chapters\u2019 problems'
+      ]},
+      {n:5,title:'Small oscillations & continuous systems',tasks:[
+        'Normal modes of coupled oscillators via matrix methods',
+        'Take the discrete chain to the continuum limit \u2014 arrive at a Lagrangian density',
+        'Wells: normal modes problem set',
+      ]},
+      {n:6,title:'Classical field theory & the bridge to QFT',tasks:[
+        'Euler\u2013Lagrange equation for fields; derive the Klein\u2013Gordon equation from a Lagrangian density',
+        'Noether\u2019s theorem for fields \u2014 conserved currents and charge',
+        'Optional: Lawrie ch. 6 (Second Quantization & QFT) as a taster \u2014 see how Poisson brackets become commutators, don\u2019t worry about following every step',
+        'Write a one-page bridge summary connecting classical fields to quantum fields, in your own words'
+      ]}
+    ]
+  }
+];
+
+const container = document.getElementById('tracksContainer');
+let checklistState = {};
+let notesState = {};
+let taskOverrides = {};   // { taskId: {text?, deleted?} } for edits/deletes of built-in tasks
+let extraTasks = {};      // { weekKey: [{id, text}] } for tasks you've added yourself
+
+function getWeekTasks(track, week){
+  const weekKey = `${track.id}-w${week.n}`;
+  const list = [];
+  week.tasks.forEach((text, idx)=>{
+    const id = `${weekKey}-${idx}`;
+    const ov = taskOverrides[id];
+    if(ov && ov.deleted) return;
+    list.push({ id, text: (ov && ov.text) ? ov.text : text, custom:false });
+  });
+  (extraTasks[weekKey] || []).forEach(t=>{
+    list.push({ id: t.id, text: t.text, custom:true });
+  });
+  return list;
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function findTrackWeek(weekKey){
+  const [trackId, wPart] = weekKey.split('-w');
+  const n = parseInt(wPart, 10);
+  const track = TRACKS.find(t=>t.id===trackId);
+  const week = track.weeks.find(w=>w.n===n);
+  return { track, week };
+}
+
+function buildDOM(){
+  container.innerHTML = '';
+  TRACKS.forEach(track=>{
+    const trackEl = document.createElement('div');
+    trackEl.className = 'track';
+    trackEl.style.setProperty('--track-color', track.color);
+
+    const head = document.createElement('div');
+    head.className = 'track-head';
+    head.innerHTML = `
+      <h2>${track.name}</h2>
+      <p>${track.desc}</p>
+      <div class="track-bar"><div class="track-bar-fill" id="bar-${track.id}" style="width:0%"></div></div>
+      <div class="track-progress-txt mono" id="pct-${track.id}">0 / 0 tasks</div>
+    `;
+    trackEl.appendChild(head);
+
+    const weeksWrap = document.createElement('div');
+    weeksWrap.className = 'weeks';
+
+    track.weeks.forEach(week=>{
+      const det = document.createElement('details');
+      det.className = 'week';
+      const weekKey = `${track.id}-w${week.n}`;
+
+      const summary = document.createElement('summary');
+      summary.innerHTML = `
+        <span class="wk-title"><span class="wk-num mono">WEEK ${week.n}</span><span>${week.title}</span></span>
+        <span style="display:flex;align-items:center;gap:10px;">
+          <span class="wk-count mono" id="count-${weekKey}"></span>
+          <span class="chev">&#9656;</span>
+        </span>
+      `;
+      det.appendChild(summary);
+
+      const taskList = document.createElement('div');
+      taskList.className = 'task-list';
+      taskList.dataset.weekKey = weekKey;
+      renderTaskListBody(taskList, track, week);
+      det.appendChild(taskList);
+
+      const notesWrap = document.createElement('div');
+      notesWrap.className = 'notes-wrap';
+      notesWrap.innerHTML = `
+        <div class="notes-lbl">Notes</div>
+        <textarea data-week="${weekKey}" placeholder="Sticking points, things to revisit, questions for term&hellip;"></textarea>
+      `;
+      det.appendChild(notesWrap);
+
+      weeksWrap.appendChild(det);
+    });
+
+    trackEl.appendChild(weeksWrap);
+    container.appendChild(trackEl);
+  });
+
+  container.querySelectorAll('textarea').forEach(ta=>{
+    ta.addEventListener('input', debounce(onNoteInput, 500));
+  });
+}
+
+function renderTaskListBody(taskList, track, week){
+  taskList.innerHTML = '';
+  const tasks = getWeekTasks(track, week);
+  tasks.forEach(t=>{
+    const row = document.createElement('div');
+    row.className = 'task';
+    row.id = `row-${t.id}`;
+    row.innerHTML = `
+      <span class="task-main">
+        <input type="checkbox" id="cb-${t.id}" data-id="${t.id}">
+        <label for="cb-${t.id}">${escapeHtml(t.text)}</label>
+      </span>
+      <span class="task-actions">
+        <button type="button" class="edit-btn" title="Edit" data-id="${t.id}">&#9998;</button>
+        <button type="button" class="del-btn" title="Delete" data-id="${t.id}" data-custom="${t.custom}">&#10005;</button>
+      </span>
+    `;
+    taskList.appendChild(row);
+  });
+
+  const addRow = document.createElement('div');
+  addRow.className = 'add-task-row';
+  addRow.innerHTML = `<button type="button" class="add-task-btn">+ add task</button>`;
+  taskList.appendChild(addRow);
+
+  taskList.querySelectorAll('input[type=checkbox]').forEach(cb=>cb.addEventListener('change', onCheck));
+  taskList.querySelectorAll('.edit-btn').forEach(b=>b.addEventListener('click', onEditTask));
+  taskList.querySelectorAll('.del-btn').forEach(b=>b.addEventListener('click', onDeleteTask));
+  taskList.querySelector('.add-task-btn').addEventListener('click', onShowAddTask);
+}
+
+function refreshWeek(weekKey){
+  const { track, week } = findTrackWeek(weekKey);
+  const taskList = container.querySelector(`.task-list[data-week-key="${weekKey}"]`);
+  if(taskList) renderTaskListBody(taskList, track, week);
+  applyStateToCheckboxes();
+  updateAllCounts();
+  renderToday();
+}
+
+function onCheck(e){
+  const id = e.target.dataset.id;
+  checklistState[id] = e.target.checked;
+  const row = document.getElementById(`row-${id}`);
+  if(row) row.classList.toggle('done', e.target.checked);
+  saveChecklist();
+  updateAllCounts();
+  renderToday();
+}
+
+function onEditTask(e){
+  const id = e.currentTarget.dataset.id;
+  const row = document.getElementById(`row-${id}`);
+  const weekKey = row.closest('.task-list').dataset.weekKey;
+  const label = row.querySelector('label');
+  const currentText = label.textContent;
+  const main = row.querySelector('.task-main');
+  main.innerHTML = `<input type="checkbox" disabled><input type="text" class="task-edit-input" value="${currentText.replace(/"/g,'&quot;')}">`;
+  const input = main.querySelector('.task-edit-input');
+  input.focus();
+  input.select();
+  let committed = false;
+  function commit(){
+    if(committed) return;
+    committed = true;
+    const newText = input.value.trim();
+    if(newText) saveTaskEdit(id, newText);
+    refreshWeek(weekKey);
+  }
+  input.addEventListener('keydown', ev=>{
+    if(ev.key === 'Enter'){ commit(); }
+    if(ev.key === 'Escape'){ committed = true; refreshWeek(weekKey); }
+  });
+  input.addEventListener('blur', commit);
+}
+
+function saveTaskEdit(id, text){
+  if(id.startsWith('custom-')){
+    Object.keys(extraTasks).forEach(wk=>{
+      extraTasks[wk] = extraTasks[wk].map(t=> t.id===id ? {...t, text} : t);
+    });
+    saveExtraTasks();
+  } else {
+    taskOverrides[id] = { ...(taskOverrides[id]||{}), text };
+    saveOverrides();
+  }
+}
+
+function onDeleteTask(e){
+  const id = e.currentTarget.dataset.id;
+  const isCustom = e.currentTarget.dataset.custom === 'true';
+  const row = document.getElementById(`row-${id}`);
+  const weekKey = row.closest('.task-list').dataset.weekKey;
+  if(isCustom){
+    Object.keys(extraTasks).forEach(wk=>{
+      extraTasks[wk] = (extraTasks[wk]||[]).filter(t=>t.id!==id);
+    });
+    saveExtraTasks();
+  } else {
+    taskOverrides[id] = { ...(taskOverrides[id]||{}), deleted:true };
+    saveOverrides();
+  }
+  delete checklistState[id];
+  saveChecklist();
+  refreshWeek(weekKey);
+}
+
+function onShowAddTask(e){
+  const addRow = e.currentTarget.closest('.add-task-row');
+  const weekKey = addRow.closest('.task-list').dataset.weekKey;
+  addRow.innerHTML = `
+    <div class="add-task-input-row">
+      <input type="text" placeholder="New task&hellip;" class="new-task-input">
+      <button type="button" class="new-task-save">Add</button>
+    </div>
+  `;
+  const input = addRow.querySelector('.new-task-input');
+  input.focus();
+  let committed = false;
+  function commit(){
+    if(committed) return;
+    committed = true;
+    const text = input.value.trim();
+    if(text){
+      const id = `custom-${weekKey}-${Date.now()}`;
+      if(!extraTasks[weekKey]) extraTasks[weekKey] = [];
+      extraTasks[weekKey].push({ id, text });
+      saveExtraTasks();
+    }
+    refreshWeek(weekKey);
+  }
+  addRow.querySelector('.new-task-save').addEventListener('click', commit);
+  input.addEventListener('keydown', ev=>{
+    if(ev.key === 'Enter') commit();
+    if(ev.key === 'Escape'){ committed = true; refreshWeek(weekKey); }
+  });
+}
+
+function onNoteInput(e){
+  const key = e.target.dataset.week;
+  notesState[key] = e.target.value;
+  saveNotes();
+}
+
+function debounce(fn, ms){
+  let t;
+  return function(...args){ clearTimeout(t); t = setTimeout(()=>fn.apply(this,args), ms); };
+}
+
+function updateAllCounts(){
+  let grandTotal = 0, grandDone = 0;
+  TRACKS.forEach(track=>{
+    let trackTotal = 0, trackDone = 0;
+    track.weeks.forEach(week=>{
+      const weekKey = `${track.id}-w${week.n}`;
+      const tasks = getWeekTasks(track, week);
+      let wDone = 0;
+      tasks.forEach(t=>{
+        trackTotal++;
+        if(checklistState[t.id]){ trackDone++; wDone++; }
+      });
+      const countEl = document.getElementById(`count-${weekKey}`);
+      if(countEl) countEl.textContent = `${wDone}/${tasks.length}`;
+    });
+    grandTotal += trackTotal; grandDone += trackDone;
+    const bar = document.getElementById(`bar-${track.id}`);
+    const pct = document.getElementById(`pct-${track.id}`);
+    const p = trackTotal ? Math.round((trackDone/trackTotal)*100) : 0;
+    if(bar) bar.style.width = p + '%';
+    if(pct) pct.textContent = `${trackDone} / ${trackTotal} tasks \u00b7 ${p}%`;
+  });
+  document.getElementById('statTotal').textContent = grandTotal;
+  document.getElementById('statDone').textContent = grandDone;
+  document.getElementById('statPct').textContent = (grandTotal ? Math.round((grandDone/grandTotal)*100) : 0) + '%';
+}
+
+function applyStateToCheckboxes(){
+  container.querySelectorAll('input[type=checkbox][data-id]').forEach(cb=>{
+    const id = cb.dataset.id;
+    if(checklistState[id]){
+      cb.checked = true;
+      const row = document.getElementById(`row-${id}`);
+      if(row) row.classList.add('done');
+    }
+  });
+}
+
+function applyStateToNotes(){
+  Object.keys(notesState).forEach(key=>{
+    const ta = container.querySelector(`textarea[data-week="${key}"]`);
+    if(ta) ta.value = notesState[key];
+  });
+}
+
+async function saveChecklist(){
+  try{ await window.storage.set('checklist-state', JSON.stringify(checklistState)); }
+  catch(err){ console.error('Save failed', err); }
+}
+async function saveNotes(){
+  try{ await window.storage.set('week-notes', JSON.stringify(notesState)); }
+  catch(err){ console.error('Save failed', err); }
+}
+async function saveSettings(){
+  try{
+    await window.storage.set('plan-settings', JSON.stringify({
+      termDate: document.getElementById('termDate').value,
+      startDate: document.getElementById('startDate').value
+    }));
+  }catch(err){ console.error('Save failed', err); }
+}
+async function saveOverrides(){
+  try{ await window.storage.set('task-overrides', JSON.stringify(taskOverrides)); }
+  catch(err){ console.error('Save failed', err); }
+}
+async function saveExtraTasks(){
+  try{ await window.storage.set('extra-tasks', JSON.stringify(extraTasks)); }
+  catch(err){ console.error('Save failed', err); }
+}
+
+async function loadAll(){
+  try{ const res = await window.storage.get('checklist-state'); if(res && res.value) checklistState = JSON.parse(res.value); }catch(err){ checklistState = {}; }
+  try{ const res = await window.storage.get('week-notes'); if(res && res.value) notesState = JSON.parse(res.value); }catch(err){ notesState = {}; }
+  try{ const res = await window.storage.get('task-overrides'); if(res && res.value) taskOverrides = JSON.parse(res.value); }catch(err){ taskOverrides = {}; }
+  try{ const res = await window.storage.get('extra-tasks'); if(res && res.value) extraTasks = JSON.parse(res.value); }catch(err){ extraTasks = {}; }
+
+  let termDate = defaultTermDate();
+  let startDate = defaultStartDate();
+  try{
+    const res = await window.storage.get('plan-settings');
+    if(res && res.value){
+      const parsed = JSON.parse(res.value);
+      if(parsed.termDate) termDate = parsed.termDate;
+      if(parsed.startDate) startDate = parsed.startDate;
+    }
+  }catch(err){ /* use defaults */ }
+  document.getElementById('termDate').value = termDate;
+  document.getElementById('startDate').value = startDate;
+
+  buildDOM();
+  applyStateToCheckboxes();
+  applyStateToNotes();
+  updateAllCounts();
+  updateWeeksLeft();
+  renderToday();
+}
+
+function defaultTermDate(){
+  const d = new Date();
+  const year = d.getMonth() >= 8 ? d.getFullYear() + 1 : d.getFullYear();
+  return `${year}-09-22`;
+}
+
+function defaultStartDate(){
+  const d = new Date();
+  const pad = n => String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+}
+
+function updateWeeksLeft(){
+  const val = document.getElementById('termDate').value;
+  if(!val) return;
+  const target = new Date(val + 'T00:00:00');
+  const now = new Date();
+  const diffDays = Math.ceil((target - now) / 86400000);
+  const weeks = Math.max(0, Math.round(diffDays / 7 * 10) / 10);
+  const label = diffDays < 0 ? 'term has started' : `${weeks} weeks left`;
+  document.getElementById('weeksLeft').textContent = label;
+  document.getElementById('statWeeks').textContent = diffDays < 0 ? '0' : Math.max(0, Math.round(diffDays/7));
+}
+
+function getMaxWeek(){
+  return Math.max(...TRACKS.flatMap(t => t.weeks.map(w => w.n)));
+}
+
+function renderToday(){
+  const dateLabel = document.getElementById('todayDateLabel');
+  const weekLabel = document.getElementById('todayWeekLabel');
+  const grid = document.getElementById('todayGrid');
+  if(!dateLabel || !grid) return;
+
+  const now = new Date();
+  dateLabel.textContent = 'Today \u00b7 ' + now.toLocaleDateString(undefined, {weekday:'long', month:'long', day:'numeric'});
+
+  const startVal = document.getElementById('startDate').value;
+  const start = startVal ? new Date(startVal + 'T00:00:00') : new Date();
+  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const startMidnight = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+  const diffDays = Math.round((todayMidnight - startMidnight) / 86400000);
+  const maxWeek = getMaxWeek();
+
+  let weekNum;
+  if(diffDays < 0){
+    weekLabel.textContent = `Starts in ${Math.abs(diffDays)} day${Math.abs(diffDays)===1?'':'s'} \u2014 here's a preview of week 1`;
+    weekNum = 1;
+  } else if(Math.floor(diffDays/7) + 1 > maxWeek){
+    weekLabel.textContent = `Week ${maxWeek} was the last one \u2014 you're through the plan`;
+    weekNum = maxWeek;
+  } else {
+    weekNum = Math.floor(diffDays/7) + 1;
+    const dayOfWeek = (diffDays % 7) + 1;
+    weekLabel.textContent = `Week ${weekNum} of ${maxWeek} \u00b7 day ${dayOfWeek} of 7`;
+  }
+
+  grid.innerHTML = '';
+  TRACKS.forEach(track=>{
+    const week = track.weeks.find(w => w.n === weekNum);
+    const wrap = document.createElement('div');
+    wrap.className = 'today-track';
+    wrap.style.setProperty('--track-color', track.color);
+    let bodyHtml;
+    if(week){
+      const tasks = getWeekTasks(track, week).filter(t => !checklistState[t.id]);
+      const show = tasks.slice(0, 3);
+      if(show.length){
+        bodyHtml = show.map(t => `
+          <div class="today-task">
+            <input type="checkbox" id="tcb-${t.id}" data-id="${t.id}">
+            <label for="tcb-${t.id}">${escapeHtml(t.text)}</label>
+          </div>`).join('');
+      } else {
+        bodyHtml = `<div class="today-empty">All caught up here for this week.</div>`;
+      }
+    } else {
+      bodyHtml = `<div class="today-empty">Nothing scheduled here this week.</div>`;
+    }
+    wrap.innerHTML = `<h4>${track.name}</h4>${bodyHtml}`;
+    grid.appendChild(wrap);
+  });
+
+  grid.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+    cb.addEventListener('change', e=>{
+      const id = e.target.dataset.id;
+      checklistState[id] = e.target.checked;
+      saveChecklist();
+      const row = document.getElementById(`row-${id}`);
+      if(row){
+        const mainCb = row.querySelector('input[type=checkbox]');
+        if(mainCb) mainCb.checked = e.target.checked;
+        row.classList.toggle('done', e.target.checked);
+      }
+      updateAllCounts();
+      renderToday();
+    });
+  });
+}
+
+document.getElementById('termDate').addEventListener('change', ()=>{
+  updateWeeksLeft();
+  saveSettings();
+});
+
+document.getElementById('startDate').addEventListener('change', ()=>{
+  renderToday();
+  saveSettings();
+});
+
+document.getElementById('resetBtn').addEventListener('click', async ()=>{
+  if(!confirm('Clear all checked tasks, edits, added tasks, and notes? This can\'t be undone.')) return;
+  checklistState = {};
+  notesState = {};
+  taskOverrides = {};
+  extraTasks = {};
+  await saveChecklist();
+  await saveNotes();
+  await saveOverrides();
+  await saveExtraTasks();
+  buildDOM();
+  applyStateToCheckboxes();
+  applyStateToNotes();
+  updateAllCounts();
+  renderToday();
+});
+
+loadAll();
+
+})();
+</script>
